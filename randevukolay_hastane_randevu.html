@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RandevuKolay | Hastane Randevu Sistemi</title>
+<style>
+:root{--navy:#123b5d;--blue:#1677a8;--mint:#dff5ef;--bg:#f4f8fb;--ink:#183247;--muted:#647887;--line:#dce7ee;--white:#fff}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-size:21px;font-weight:800;color:var(--navy);letter-spacing:-.5px}.logo span{color:var(--blue)}
+nav a{color:var(--muted);text-decoration:none;margin-left:22px;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(120deg,#103b5c,#1677a8);color:white;padding:52px 22px 76px}
+.hero-inner{max-width:1120px;margin:auto}.eyebrow{font-size:12px;letter-spacing:1.7px;text-transform:uppercase;color:#bce7f5;font-weight:700}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:12px 0;max-width:650px}.hero p{color:#d8edf6;max-width:580px;line-height:1.6;margin:0}
+main{max-width:1120px;margin:-38px auto 60px;padding:0 22px;position:relative}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:0 12px 35px #123b5d12}
+.panel h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:14px;margin:0 0 22px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+label{display:block;font-size:13px;font-weight:700;margin-bottom:8px;color:#345166}
+input,select{width:100%;padding:13px 12px;border:1px solid #cddce5;border-radius:10px;background:white;color:var(--ink);font-size:14px;outline:none}
+input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1677a81a}
+.actions{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+button{border:0;border-radius:10px;padding:13px 20px;background:var(--blue);color:white;font-weight:700;cursor:pointer;font-size:14px}
+button:hover{background:#105f89}.secondary{background:#edf4f8;color:var(--navy)}.secondary:hover{background:#e1edf4}
+.notice{font-size:12px;color:var(--muted)}
+.results{margin-top:28px}.results-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.results-head h2{font-size:20px;margin:0}.count{font-size:12px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}
+.tag{display:inline-block;background:var(--mint);color:#14715e;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:800}
+.card h3{font-size:16px;margin:12px 0 5px}.card p{font-size:13px;color:var(--muted);margin:5px 0;line-height:1.5}
+.slot{margin-top:13px;padding-top:12px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.slot strong{font-size:14px;color:var(--navy)}.slot button{padding:9px 12px;font-size:12px}
+.empty{display:none;padding:25px;text-align:center;color:var(--muted);background:white;border:1px dashed #cbd9e2;border-radius:14px}
+footer{background:#eaf1f5;padding:24px;text-align:center;color:var(--muted);font-size:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:#0b263b88;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal{background:white;border-radius:18px;padding:25px;max-width:460px;width:100%;box-shadow:0 20px 60px #0003}
+.modal h2{margin:0 0 8px}.modal p{color:var(--muted);font-size:14px;line-height:1.5}
+.modal .fields{grid-template-columns:1fr 1fr}.modal .wide{grid-column:1/-1}
+.close{float:right;background:#edf4f8;color:var(--navy);padding:7px 10px}
+.success{display:none;background:#e4f7ef;color:#12664e;border-radius:10px;padding:12px;font-size:13px;margin-top:12px}
+@media(max-width:760px){nav{display:none}.fields,.cards{grid-template-columns:1fr}.hero{padding-top:38px}.panel{padding:19px}.modal .fields{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Randevu<span>Kolay</span></div><nav><a href="#randevu">Randevu Ara</a><a href="#sonuclar">Branşlar</a><a href="#bilgi">Nasıl Çalışır?</a></nav></div></header>
+<section class="hero"><div class="hero-inner"><div class="eyebrow">Sağlık hizmetlerine kolay erişim</div><h1>Sağlık randevunuz, birkaç adım uzağınızda.</h1><p>Hastane ve poliklinik seçeneklerini görüntüleyin, uygun saatleri inceleyin ve demo randevu talebinizi oluşturun.</p></div></section>
+<main>
+<section class="panel" id="randevu">
+<h2>Randevu ara</h2><p class="sub">Arama kriterlerinizi seçerek uygun örnek randevuları listeleyin.</p>
+<div class="fields">
+<div><label for="city">Şehir</label><select id="city"><option value="">Tüm şehirler</option><option>Edirne</option><option>İstanbul</option><option>Tekirdağ</option></select></div>
+<div><label for="hospital">Hastane</label><select id="hospital"><option value="">Tüm hastaneler</option><option>Trakya Üniversitesi Hastanesi</option><option>Edirne Sultan 1. Murat Devlet Hastanesi</option><option>Özel Sağlık Hastanesi</option></select></div>
+<div><label for="clinic">Poliklinik</label><select id="clinic"><option value="">Tüm branşlar</option><option>Dahiliye</option><option>Kardiyoloji</option><option>Göz Hastalıkları</option><option>Dermatoloji</option><option>Ortopedi</option><option>Kulak Burun Boğaz</option></select></div>
+<div><label for="date">Randevu tarihi</label><input id="date" type="date"></div>
+<div><label for="doctor">Doktor (isteğe bağlı)</label><input id="doctor" placeholder="Doktor adı"></div>
+<div><label for="period">Saat aralığı</label><select id="period"><option value="">Fark etmez</option><option>Sabah</option><option>Öğleden sonra</option></select></div>
+</div>
+<div class="actions"><button onclick="searchAppointments()">Randevuları Göster</button><button class="secondary" onclick="resetSearch()">Temizle</button><span class="notice">Bu sayfa örnek amaçlıdır; gerçek hastane sistemlerine bağlı değildir.</span></div>
+</section>
+<section class="results" id="sonuclar"><div class="results-head"><h2>Örnek uygun randevular</h2><span class="count" id="count">6 seçenek</span></div>
+<div class="cards" id="cards">
+<article class="card" data-city="Edirne" data-hospital="Trakya Üniversitesi Hastanesi" data-clinic="Dahiliye" data-period="Sabah" data-doctor="Ayşe Yılmaz"><span class="tag">Uygun saat</span><h3>Trakya Üniversitesi Hastanesi</h3><p>Dahiliye · Dr. Ayşe Yılmaz</p><p>Edirne · Poliklinik 2</p><div class="slot"><strong>09:20</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+<article class="card" data-city="Edirne" data-hospital="Edirne Sultan 1. Murat Devlet Hastanesi" data-clinic="Kardiyoloji" data-period="Öğleden sonra" data-doctor="Mehmet Demir"><span class="tag">Uygun saat</span><h3>Edirne Sultan 1. Murat Devlet Hastanesi</h3><p>Kardiyoloji · Dr. Mehmet Demir</p><p>Edirne · Poliklinik 5</p><div class="slot"><strong>14:10</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+<article class="card" data-city="Edirne" data-hospital="Trakya Üniversitesi Hastanesi" data-clinic="Göz Hastalıkları" data-period="Sabah" data-doctor="Elif Kaya"><span class="tag">Uygun saat</span><h3>Trakya Üniversitesi Hastanesi</h3><p>Göz Hastalıkları · Dr. Elif Kaya</p><p>Edirne · Poliklinik 1</p><div class="slot"><strong>10:40</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+<article class="card" data-city="İstanbul" data-hospital="Özel Sağlık Hastanesi" data-clinic="Dermatoloji" data-period="Öğleden sonra" data-doctor="Can Arslan"><span class="tag">Uygun saat</span><h3>Özel Sağlık Hastanesi</h3><p>Dermatoloji · Dr. Can Arslan</p><p>İstanbul · B Blok</p><div class="slot"><strong>15:30</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+<article class="card" data-city="Tekirdağ" data-hospital="Özel Sağlık Hastanesi" data-clinic="Ortopedi" data-period="Sabah" data-doctor="Deniz Şen"><span class="tag">Uygun saat</span><h3>Özel Sağlık Hastanesi</h3><p>Ortopedi · Dr. Deniz Şen</p><p>Tekirdağ · A Blok</p><div class="slot"><strong>08:50</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+<article class="card" data-city="Edirne" data-hospital="Edirne Sultan 1. Murat Devlet Hastanesi" data-clinic="Kulak Burun Boğaz" data-period="Öğleden sonra" data-doctor="Burak Akın"><span class="tag">Uygun saat</span><h3>Edirne Sultan 1. Murat Devlet Hastanesi</h3><p>Kulak Burun Boğaz · Dr. Burak Akın</p><p>Edirne · Poliklinik 3</p><div class="slot"><strong>13:40</strong><button onclick="openModal(this)">Randevu al</button></div></article>
+</div><div class="empty" id="empty">Bu kriterlere uygun örnek randevu bulunamadı. Filtrelerinizi değiştirebilirsiniz.</div></section>
+<section id="bilgi" style="margin-top:30px" class="panel"><h2>Nasıl çalışır?</h2><p class="sub" style="margin-bottom:0">1. Şehir, hastane ve branş seçin. &nbsp; 2. Listelenen örnek saatleri inceleyin. &nbsp; 3. Randevu formunu doldurarak demo onayı alın.</p></section>
+</main>
+<footer>RandevuKolay · Eğitim ve prototip amaçlı arayüz. Gerçek randevu oluşturmaz; kişisel veya sağlık verisi girmeyin.</footer>
+<div class="modal-backdrop" id="backdrop"><div class="modal"><button class="close" onclick="closeModal()">Kapat</button><h2>Randevu bilgileri</h2><p id="chosen"></p><div class="fields"><div class="wide"><label for="fullname">Ad Soyad</label><input id="fullname" placeholder="Adınız ve soyadınız"></div><div><label for="phone">Telefon</label><input id="phone" placeholder="05xx xxx xx xx" inputmode="tel"></div><div><label for="identity">T.C. Kimlik No</label><input id="identity" placeholder="Demo için girmeyin" disabled></div></div><div class="notice" style="margin-top:10px">Demo güvenliği için T.C. kimlik numarası istenmez. Bu form gerçek kayıt yapmaz.</div><div class="actions"><button onclick="confirmDemo()">Demo randevuyu onayla</button></div><div class="success" id="success">Demo talebiniz ekranda onaylandı. Gerçek bir randevu oluşturulmadı.</div></div></div>
+<script>
+let selected='';
+function searchAppointments(){
+ const city=document.getElementById('city').value, hospital=document.getElementById('hospital').value, clinic=document.getElementById('clinic').value, period=document.getElementById('period').value, doctor=document.getElementById('doctor').value.trim().toLocaleLowerCase('tr');
+ let shown=0;
+ document.querySelectorAll('.card').forEach(c=>{
+  const ok=(!city||c.dataset.city===city)&&(!hospital||c.dataset.hospital===hospital)&&(!clinic||c.dataset.clinic===clinic)&&(!period||c.dataset.period===period)&&(!doctor||c.dataset.doctor.toLocaleLowerCase('tr').includes(doctor));
+  c.style.display=ok?'block':'none';if(ok)shown++;
+ });
+ document.getElementById('count').textContent=shown+' seçenek';document.getElementById('empty').style.display=shown?'none':'block';
+}
+function resetSearch(){['city','hospital','clinic','date','doctor','period'].forEach(id=>document.getElementById(id).value='');searchAppointments()}
+function openModal(btn){const c=btn.closest('.card');selected=c.querySelector('h3').textContent+' · '+c.querySelector('p').textContent+' · '+c.querySelector('.slot strong').textContent;document.getElementById('chosen').textContent=selected;document.getElementById('backdrop').style.display='flex';document.getElementById('success').style.display='none'}
+function closeModal(){document.getElementById('backdrop').style.display='none'}
+function confirmDemo(){const name=document.getElementById('fullname').value.trim(),phone=document.getElementById('phone').value.trim();if(!name||!phone){alert('Lütfen ad soyad ve telefon alanlarını doldurun.');return}document.getElementById('success').style.display='block'}
+document.getElementById('date').min=new Date().toISOString().split('T')[0];
+</script>
+</body></html>
